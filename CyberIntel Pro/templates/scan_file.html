@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مركز فحص الملفات | CYBER-INTEL PRO</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-neon: #00d4ff;
+            --danger-neon: #ff3131;
+            --success-neon: #39ff14;
+            --bg-dark: #06080c;
+            --card-glass: rgba(13, 17, 23, 0.95);
+            --border-glass: rgba(0, 212, 255, 0.2);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            font-family: 'Cairo', sans-serif;
+            background-image: radial-gradient(circle at 50% 50%, #0a1628 0%, #06080c 100%);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: var(--card-glass);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--primary-neon);
+            padding: 1rem;
+        }
+
+        .navbar-brand {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--primary-neon) !important;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .upload-section {
+            background: linear-gradient(145deg, rgba(0, 212, 255, 0.05), rgba(0,0,0,0.2));
+            padding: 50px;
+            border-radius: 25px;
+            border: 2px dashed var(--primary-neon);
+            text-align: center;
+            transition: 0.4s;
+        }
+
+            .upload-section:hover {
+                border-color: var(--success-neon);
+                box-shadow: 0 0 20px rgba(57, 255, 20, 0.1);
+            }
+
+        .cyber-input {
+            background: rgba(0,0,0,0.6);
+            border: 1px solid var(--border-glass);
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .result-card {
+            margin-top: 30px;
+            padding: 30px;
+            border-radius: 20px;
+            border-right: 8px solid;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .res-safe {
+            background: rgba(57, 255, 20, 0.08);
+            border-color: var(--success-neon);
+        }
+
+        .res-danger {
+            background: rgba(255, 49, 49, 0.08);
+            border-color: var(--danger-neon);
+        }
+
+        .status-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 0 10px currentColor);
+        }
+
+        .detail-item {
+            background: rgba(255,255,255,0.03);
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .feedback-box {
+            background: rgba(0, 212, 255, 0.05);
+            border: 1px solid var(--primary-neon);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        footer {
+            border-top: 1px solid var(--border-glass);
+            padding: 30px 0;
+            margin-top: 80px;
+            background: rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('index') }}">
+                <i class="fas fa-shield-halved ms-2"></i> CyberIntel Pro
+            </a>
+            <div class="ms-auto">
+                <a href="{{ url_for('index') }}" class="btn btn-outline-info rounded-pill px-4 fw-bold">
+                    <i class="fas fa-home ms-2"></i> العودة للرئيسية
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+
+                {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                {% for message in messages %}
+                <div class="alert alert-info bg-dark border-info text-info text-center shadow-sm mb-4">
+                    <i class="fas fa-info-circle ms-2"></i> {{ message }}
+                </div>
+                {% endfor %}
+                {% endif %}
+                {% endwith %}
+
+                <div class="upload-section shadow-lg mb-5">
+                    <i class="fas fa-cloud-arrow-up fa-4x text-info mb-3"></i>
+                    <h2 class="fw-bold mb-3">مركز تحليل الملفات الجنائي</h2>
+                    <p class="text-secondary mb-4">قم برفع الملفات المشبوهة لفحصها عبر الذكاء الاصطناعي</p>
+
+                    <form action="{{ url_for('scan_file') }}" method="POST" enctype="multipart/form-data" class="mx-auto" style="max-width: 550px;">
+                        <input type="file" name="file" class="cyber-input" required>
+                        <button type="submit" class="btn btn-info w-100 fw-bold py-3 shadow border-0 text-dark">
+                            <i class="fas fa-microchip ms-2"></i> بدء عملية التحليل العميق
+                        </button>
+                    </form>
+                </div>
+
+                {% if file_data %}
+                <div class="result-card {{ 'res-danger' if file_data.is_malicious else 'res-safe' }}">
+                    <div class="row align-items-center">
+                        <div class="col-md-3 text-center">
+                            {% if file_data.is_malicious %}
+                            <i class="fas fa-skull-crossbones status-icon text-danger"></i>
+                            <h3 class="text-danger fw-bold">تحذير!</h3>
+                            {% else %}
+                            <i class="fas fa-user-shield status-icon text-success"></i>
+                            <h3 class="text-success fw-bold">آمن</h3>
+                            {% endif %}
+                        </div>
+
+                        <div class="col-md-9 border-start border-secondary border-opacity-25 ps-md-5">
+                            <h4 class="mb-4">تقرير التحليل لملف: <span class="text-info">{{ file_data.filename }}</span></h4>
+
+                            <div class="detail-item">
+                                <span class="text-info fw-bold">الحالة:</span>
+                                <span class="badge {{ 'bg-danger' if file_data.is_malicious else 'bg-success' }}">
+                                    {{ file_data.status_text }}
+                                </span>
+                            </div>
+
+                            <div class="detail-item">
+                                <span class="text-info fw-bold">مستوى التهديد:</span>
+                                <span class="fw-bold text-{{ 'danger' if file_data.is_malicious else 'success' }}">
+                                    {{ file_data.score }}%
+                                </span>
+                            </div>
+
+                            <div class="detail-item">
+                                <span class="text-info fw-bold">بصمة MD5:</span>
+                                <span class="small text-white-50" style="font-family: monospace;">{{ file_data.md5_hash }}</span>
+                            </div>
+
+                            <div class="feedback-box">
+                                <p class="small text-info mb-3 fw-bold">
+                                    <i class="fas fa-robot ms-2"></i> هل نتيجة الفحص دقيقة؟ ساعدنا في تحسين الخوارزمية
+                                </p>
+                                <div class="btn-group w-100">
+                                    <a href="{{ url_for('submit_feedback', report_id=file_data.id, feedback='correct') }}"
+                                       class="btn btn-outline-success border-success text-success">
+                                        <i class="fas fa-check-circle ms-2"></i> نعم، النتيجة دقيقة
+                                    </a>
+                                    <a href="{{ url_for('submit_feedback', report_id=file_data.id, feedback='incorrect') }}"
+                                       class="btn btn-outline-danger border-danger text-danger">
+                                        <i class="fas fa-times-circle ms-2"></i> لا، النتيجة خاطئة
+                                    </a>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container text-center text-secondary small">
+            <div class="row align-items-center">
+                <div class="col-md-4">إشراف: <strong class="text-white">م. عبد الرحمن د جابر</strong></div>
+                <div class="col-md-4 border-start border-end border-secondary">
+                    <span class="text-info fw-bold">CYBER-INTEL PRO 2026</span>
+                </div>
+                <div class="col-md-4">تطوير: <strong class="text-white">م. حمزة طشطاش</strong></div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

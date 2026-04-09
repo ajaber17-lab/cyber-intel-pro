@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التقارير الأمنية | CyberIntel Pro</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --dark-bg: #06080c;
+            --card-bg: rgba(13, 17, 23, 0.95);
+            --neon-blue: #00d4ff;
+            --neon-green: #39ff14;
+            --neon-red: #ff3131;
+            --glass-border: rgba(0, 212, 255, 0.2);
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: #ffffff;
+            font-family: 'Cairo', sans-serif;
+            text-align: right;
+            background-image: radial-gradient(circle at 50% 50%, #0a1628 0%, #06080c 100%);
+            min-height: 100vh;
+        }
+
+        /* --- الهيدر --- */
+        .navbar {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--neon-blue);
+            padding: 1rem;
+        }
+
+        .navbar-brand {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--neon-blue) !important;
+            font-weight: 700;
+            font-size: 1.4rem;
+        }
+
+        /* --- بطاقات التقارير --- */
+        .report-card {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: 0.3s ease;
+            position: relative;
+        }
+
+            .report-card:hover {
+                transform: scale(1.01);
+                box-shadow: 0 0 20px rgba(0, 212, 255, 0.1);
+            }
+
+        .severity-high {
+            border-right: 6px solid var(--neon-red) !important;
+        }
+
+        .severity-low {
+            border-right: 6px solid var(--neon-green) !important;
+        }
+
+        .report-id {
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: 1px;
+        }
+
+        .btn-print-action {
+            background: transparent;
+            border: 1px solid var(--neon-green);
+            color: var(--neon-green);
+            padding: 8px 20px;
+            border-radius: 8px;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+            .btn-print-action:hover {
+                background: var(--neon-green);
+                color: #000;
+                box-shadow: 0 0 15px var(--neon-green);
+            }
+
+        footer {
+            margin-top: 50px;
+            padding: 20px;
+            border-top: 1px solid var(--glass-border);
+            opacity: 0.7;
+        }
+
+        /* --- إعدادات الطباعة --- */
+        @media print {
+            .navbar, .btn-print-action, footer, .no-print, .btn-light {
+                display: none !important;
+            }
+
+            body {
+                background: white !important;
+                color: black !important;
+                padding: 0;
+            }
+
+            .report-card {
+                border: 1px solid #333 !important;
+                background: white !important;
+                color: black !important;
+                page-break-inside: avoid;
+                margin-bottom: 30px;
+            }
+
+            .text-info, .text-secondary {
+                color: black !important;
+            }
+
+            .report-id {
+                color: #555 !important;
+            }
+
+            .text-white {
+                color: black !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('index') }}">
+                <i class="fas fa-shield-halved ms-2"></i> CyberIntel Pro
+            </a>
+            <div class="ms-auto">
+                <a href="{{ url_for('index') }}" class="btn btn-outline-info rounded-pill px-4 fw-bold shadow-sm">
+                    <i class="fas fa-home ms-2"></i> العودة للرئيسية
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="row mb-5 align-items-center">
+            <div class="col-md-8">
+                <h2 class="text-info fw-bold"><i class="fas fa-file-contract ms-2"></i> سجل التقارير الفنية</h2>
+                <p class="text-secondary">عرض تاريخي لكافة عمليات الفحص والتحليل الجنائي التي أجريت.</p>
+            </div>
+            <div class="col-md-4 text-md-start">
+                <button onclick="window.print()" class="btn btn-light shadow-sm fw-bold">
+                    <i class="fas fa-print ms-2"></i> طباعة السجل بالكامل
+                </button>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                {% if all_reports %}
+                {% for report in all_reports %}
+                <div class="report-card {% if report.is_malicious %}severity-high{% else %}severity-low{% endif %}">
+                    <div class="row align-items-center">
+                        <div class="col-md-9">
+                            <div class="report-id text-info small mb-1">REFERENCE_ID: #{{ report.id }}</div>
+                            <h5 class="fw-bold mb-2 text-white">{{ report.target }}</h5>
+                            <div class="small">
+                                <span class="text-secondary ms-3"><i class="fas fa-calendar-day ms-1"></i> {{ report.timestamp }}</span>
+                                <span>
+                                    <i class="fas fa-microchip ms-1"></i> النتيجة:
+                                    {% if report.is_malicious %}
+                                    <span class="text-danger fw-bold">تهديد مكتشف ({{ report.threat_type }}) - الخطورة {{ report.score }}%</span>
+                                    {% else %}
+                                    <span class="text-success fw-bold">آمن / نظيف</span>
+                                    {% endif %}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-md-3 text-md-start mt-3 mt-md-0">
+                            <button onclick="window.print()" class="btn-print-action w-100">
+                                <i class="fas fa-file-pdf ms-1"></i> تصدير PDF
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+                {% else %}
+                <div class="text-center py-5 rounded-4" style="border: 2px dashed var(--glass-border);">
+                    <i class="fas fa-folder-open fa-4x text-secondary opacity-25 mb-3"></i>
+                    <h4 class="text-secondary">السجل فارغ حالياً</h4>
+                    <p class="text-muted small">قم بإجراء فحص جديد لتظهر النتائج هنا.</p>
+                    <a href="{{ url_for('scan_file') }}" class="btn btn-info btn-sm mt-2 px-4">ابدأ أول فحص</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center mt-5">
+        <div class="container">
+            <span class="text-info fw-bold">CYBER-INTEL PRO SYSTEM © 2026</span>
+            <p class="text-muted small mt-2">نظام التحليل الاستدلالي المتقدم للتهديدات السيبرانية</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

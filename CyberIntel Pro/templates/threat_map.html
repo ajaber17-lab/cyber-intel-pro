@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خريطة التهديدات الحية | CyberIntel Pro</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <style>
+        :root {
+            --dark-bg: #06080c;
+            --card-bg: #0d1117;
+            --neon-blue: #00d4ff;
+            --neon-red: #ff3131;
+            --glass-border: rgba(0, 212, 255, 0.2);
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: #ffffff;
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            text-align: right;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 50% 50%, #0a1628 0%, #06080c 100%);
+        }
+
+        /* القائمة الموحدة */
+        .navbar {
+            background: rgba(13, 17, 23, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--neon-blue);
+            padding: 0.8rem 1rem;
+        }
+
+        .navbar-brand {
+            font-family: 'Share Tech Mono', monospace;
+            color: var(--neon-blue) !important;
+            font-size: 1.5rem;
+        }
+
+        /* حاوية الخريطة */
+        #map {
+            height: 650px;
+            width: 100%;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 0 40px rgba(0, 212, 255, 0.15);
+            background: #0b0d12 !important;
+        }
+
+        .sidebar-container {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 20px;
+            height: 650px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #attack-container {
+            flex-grow: 1;
+            overflow-y: hidden;
+        }
+
+        .attack-log {
+            font-size: 0.8rem;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-right: 3px solid var(--neon-red);
+            background: rgba(255, 49, 49, 0.05);
+            border-radius: 5px;
+            animation: fadeInRight 0.4s ease-out;
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .live-indicator {
+            width: 12px;
+            height: 12px;
+            background: var(--neon-red);
+            border-radius: 50%;
+            display: inline-block;
+            margin-left: 8px;
+            box-shadow: 0 0 15px var(--neon-red);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(2.5);
+                opacity: 0;
+            }
+        }
+
+        /* زر العودة */
+        .btn-home {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: var(--neon-blue);
+            color: black;
+            border-radius: 50px;
+            padding: 12px 30px;
+            font-weight: bold;
+            text-decoration: none;
+            z-index: 1001;
+            transition: 0.3s;
+            border: none;
+        }
+
+            .btn-home:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 20px rgba(0, 212, 255, 0.4);
+                color: black;
+            }
+
+        footer {
+            border-top: 1px solid var(--glass-border);
+            padding: 25px 0;
+            margin-top: 40px;
+            background: rgba(0,0,0,0.6);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="/"><i class="fas fa-user-shield ms-2"></i> CyberIntel Pro</a>
+            <div class="ms-auto">
+                <span class="text-white small d-none d-md-inline ms-3">الحالة الأمنية: <span class="text-info fw-bold">مراقب</span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid py-4 px-4">
+        <div class="row g-4">
+            <div class="col-lg-9">
+                <div class="position-relative">
+                    <div id="map"></div>
+                    <div style="position: absolute; top: 20px; right: 20px; z-index: 1000; background: rgba(6, 8, 12, 0.9); padding: 15px; border-radius: 12px; border: 1px solid var(--neon-blue);">
+                        <h6 class="mb-0 small fw-bold text-white"><span class="live-indicator"></span> نظام الرصد العالمي المباشر</h6>
+                        <small class="text-secondary">تحديث كل 2.5 ثانية</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3">
+                <div class="sidebar-container shadow-lg">
+                    <h5 class="text-info fw-bold mb-4 border-bottom border-secondary pb-3">
+                        <i class="fas fa-terminal ms-2"></i> سجل العمليات المكتشفة
+                    </h5>
+                    <div id="attack-container">
+                    </div>
+
+                    <div class="stat-card mt-3 text-center py-3" style="background: rgba(255, 49, 49, 0.1); border-radius: 12px; border: 1px solid var(--neon-red);">
+                        <small class="text-secondary d-block">إجمالي الهجمات المحجوبة اليوم</small>
+                        <h3 class="text-danger fw-bold mb-0" id="total-attacks">42,810</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a href="/" class="btn-home shadow-lg"><i class="fas fa-chevron-right me-2"></i> العودة للمنصة الرئيسية</a>
+
+    <footer>
+        <div class="container text-center">
+            <div class="row align-items-center small text-secondary">
+                <div class="col-md-4 text-md-end mb-2 mb-md-0">إشراف: <strong class="text-white">م. عبد الرحمن د جابر</strong></div>
+                <div class="col-md-4 border-start border-end border-secondary text-info fw-bold">CYBER-INTEL PRO 2026</div>
+                <div class="col-md-4 text-md-start">تطوير: <strong class="text-white">م. حمزة طشطاش</strong></div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // إعداد الخريطة بالثيم المظلم
+        var map = L.map('map', {zoomControl: false}).setView([20, 0], 2.5);
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+        attribution: '© CyberIntel Engine'
+        }).addTo(map);
+
+        const locations = [
+        {lat: 55.75, lng: 37.61, name: "موسكو"},
+        {lat: 40.71, lng: -74.00, name: "نيويورك"},
+        {lat: 35.68, lng: 139.65, name: "طوكيو"},
+        {lat: 31.50, lng: 34.46, name: "غزة"},
+        {lat: 30.04, lng: 31.23, name: "القاهرة"},
+        {lat: 51.50, lng: -0.12, name: "لندن"},
+        {lat: 24.71, lng: 46.67, name: "الرياض"},
+        {lat: 25.20, lng: 55.27, name: "دبي"}
+        ];
+
+        let totalCounter = 42810;
+
+        function addThreat() {
+        const loc = locations[Math.floor(Math.random() * locations.length)];
+
+        // إضافة العلامة على الخريطة مع وميض
+        var circle = L.circleMarker([loc.lat, loc.lng], {
+        color: '#ff3131',
+        fillColor: '#ff3131',
+        fillOpacity: 0.8,
+        radius: 10
+        }).addTo(map);
+
+        // إضافة السجل الجانبي
+        const container = document.getElementById('attack-container');
+        const log = document.createElement('div');
+        log.className = 'attack-log';
+        log.innerHTML = `
+        <div class="d-flex justify-content-between">
+        <span class="text-danger fw-bold">[تهديد نشط]</span>
+        <span class="text-muted" style="font-size:0.7rem;">${new Date().toLocaleTimeString('ar-EG')}</span>
+        </div>
+        <div class="mt-1">المصدر: <span class="text-white fw-bold">${loc.name}</span></div>
+        <small class="text-info">نوع الهجوم: DDOS Attempt</small>
+        `;
+        container.prepend(log);
+
+        // تحديث العداد
+        totalCounter += Math.floor(Math.random() * 5);
+        document.getElementById('total-attacks').innerText = totalCounter.toLocaleString();
+
+        // حذف السجلات القديمة
+        if(container.children.length > 6) container.lastChild.remove();
+
+        // إزالة النقطة من الخريطة بعد 2 ثانية
+        setTimeout(() => map.removeLayer(circle), 2000);
+        }
+
+        // تشغيل المحاكاة بشكل مستمر
+        setInterval(addThreat, 2500);
+    </script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المنصة الأمنية المتكاملة | CyberIntel Pro</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --dark-bg: #06080c;
+            --card-bg: #0d1117;
+            --neon-blue: #00d4ff;
+            --glass-border: rgba(0, 212, 255, 0.2);
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: #ffffff;
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            text-align: right;
+            background-image: radial-gradient(circle at 50% 50%, #0a1628 0%, #06080c 100%);
+        }
+
+        .grid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+        }
+
+        .navbar {
+            background: rgba(13, 17, 23, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--neon-blue);
+        }
+
+        .navbar-brand {
+            font-family: 'Share Tech Mono', monospace;
+            color: var(--neon-blue) !important;
+        }
+
+        .nav-link {
+            color: white !important;
+            font-weight: 600;
+            position: relative;
+        }
+
+            .nav-link::after {
+                content: "";
+                position: absolute;
+                width: 0%;
+                height: 2px;
+                bottom: -5px;
+                right: 0;
+                background: var(--neon-blue);
+                transition: 0.3s;
+            }
+
+            .nav-link:hover::after {
+                width: 100%;
+            }
+
+        .hero-section {
+            padding: 100px 0 60px;
+            text-align: center;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 25px;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .stat-card:hover {
+                transform: translateY(-5px);
+                border-color: var(--neon-blue);
+                box-shadow: 0 0 15px rgba(0,212,255,0.2);
+            }
+
+            .stat-card i {
+                position: absolute;
+                right: 20px;
+                top: 50%;
+                transform: translateY(-50%);
+                font-size: 2.5rem;
+                opacity: 0.15;
+                color: var(--neon-blue);
+            }
+
+        .btn-info {
+            box-shadow: 0 0 10px #00d4ff;
+            transition: 0.3s;
+        }
+
+            .btn-info:hover {
+                box-shadow: 0 0 25px #00d4ff;
+            }
+
+        .recent-table-box {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 40px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .table thead {
+            background: #e9ecef;
+        }
+
+        .table-hover tbody tr:hover {
+            background-color: rgba(0, 212, 255, 0.05);
+        }
+
+        footer {
+            border-top: 1px solid var(--glass-border);
+            padding: 30px 0;
+            margin-top: 60px;
+            background: rgba(0,0,0,0.4);
+        }
+
+        .btn-admin-login {
+            background: rgba(0, 212, 255, 0.1);
+            color: var(--neon-blue);
+            border: 1px solid var(--neon-blue);
+            font-weight: bold;
+        }
+
+            .btn-admin-login:hover {
+                background: var(--neon-blue);
+                color: #000;
+                box-shadow: 0 0 15px var(--neon-blue);
+            }
+    </style>
+</head>
+<body>
+
+    <div class="grid-bg"></div>
+
+    <nav class="navbar navbar-expand-xl navbar-dark sticky-top shadow-lg">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">
+                <i class="fas fa-shield-halved me-2"></i> CyberIntel Pro
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="/">الرئيسية</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/scan_url">فحص الروابط</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/scan_file">فحص الملفات</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/reports">التقارير</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/dashboard">الإحصائيات</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/threat_map">الخريطة</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/encyclopedia">الموسوعة</a></li>
+                    <li class="nav-item"><a class="nav-link text-info fw-bold" href="/about">عن النظام</a></li>
+                </ul>
+
+                <div class="d-flex me-lg-4">
+                    <a href="/login" class="btn btn-admin-login btn-sm px-4 rounded-pill">
+                        دخول الفريق
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="hero-section">
+            <h1 class="display-4 fw-bold mb-3">منصة تحليل التهديدات الرقمية</h1>
+            <p class="lead text-secondary mb-5">دراسة تطبيقية متقدمة لتحليل الروابط والملفات لضمان بيئة رقمية آمنة.</p>
+
+            <div class="d-flex justify-content-center gap-3">
+                <a href="/scan_url" class="btn btn-info btn-lg px-5 fw-bold text-dark">ابدأ الفحص الآن</a>
+                <a href="/about" class="btn btn-outline-light btn-lg px-5">حول المشروع</a>
+            </div>
+        </div>
+
+        <div class="row g-4 mt-2">
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <h3 class="fw-bold text-info">{{ stats.total_scans if stats else '0' }}</h3>
+                    <span class="text-secondary">إجمالي الفحوصات</span>
+                    <i class="fas fa-globe"></i>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <h3 class="fw-bold text-danger">{{ stats.threats if stats else '0' }}</h3>
+                    <span class="text-secondary">تهديدات مكتشفة</span>
+                    <i class="fas fa-virus-slash"></i>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <h3 class="fw-bold text-success">{{ stats.clean if stats else '0' }}</h3>
+                    <span class="text-secondary">عناصر آمنة</span>
+                    <i class="fas fa-user-shield"></i>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="stat-card border-warning">
+                    <h3 class="fw-bold text-warning">نشط</h3>
+                    <span class="text-secondary">حالة الخادم</span>
+                    <i class="fas fa-server"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="recent-table-box shadow-lg">
+            <h5 class="mb-4 text-info fw-bold">مراقبة النشاط المباشر</h5>
+
+            <div class="table-responsive text-end">
+                <table class="table table-dark table-hover align-middle">
+                    <thead class="text-dark">
+                        <tr>
+                            <th>العنصر</th>
+                            <th>النوع</th>
+                            <th>النتيجة</th>
+                            <th>التوقيت</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if recent_scans %}
+                        {% for scan in recent_scans %}
+                        <tr>
+                            <!-- ✅ الحل هنا -->
+                            <td dir="ltr" class="text-start fw-semibold">
+                                {{ scan.target }}
+                            </td>
+
+                            <td>{{ scan.type }}</td>
+
+                            <td>
+                                <span class="badge {{ 'bg-danger' if scan.is_malicious else 'bg-success' }}">
+                                    {{ scan.threat_type }}
+                                </span>
+                            </td>
+
+                            <td class="small">{{ scan.timestamp }}</td>
+                        </tr>
+                        {% endfor %}
+                        {% else %}
+                        <tr>
+                            <td colspan="4" class="text-center py-4 text-muted">لا يوجد نشاط حالياً</td>
+                        </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container text-center">
+            <span class="text-secondary small">إعداد الطالب: عبد الرحمن جابر</span><br>
+            <span class="text-info fw-bold">CyberIntel Pro © 2026</span><br>
+            <span class="text-secondary small">جامعة القدس المفتوحة</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CFyber Pro | لوحة التحكم</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Cairo&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark: #0b0f14;
+            --card-bg: #111827;
+            --neon-blue: #00d4ff;
+            --neon-red: #ff4b2b;
+            --neon-green: #39ff14;
+            --glass-border: rgba(0, 212, 255, 0.2);
+        }
+
+        body {
+            background: var(--bg-dark);
+            color: #fff;
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Header */
+        .header {
+            background: #111827;
+            padding: 20px 30px;
+            border-bottom: 2px solid var(--neon-blue);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+            .header h2 {
+                font-family: 'Orbitron', sans-serif;
+                color: var(--neon-blue);
+                margin: 0;
+                font-size: 2rem;
+            }
+
+            .header .system-name {
+                color: #00ff7f;
+                font-weight: bold;
+                font-family: 'Orbitron', sans-serif;
+                font-size: 1.1rem;
+            }
+
+            .header a {
+                color: #fff;
+                text-decoration: none;
+                border: 1px solid #fff;
+                padding: 8px 20px;
+                border-radius: 10px;
+                font-weight: bold;
+                transition: all 0.3s ease;
+            }
+
+                .header a:hover {
+                    background: var(--neon-blue);
+                    color: #000;
+                    box-shadow: 0 0 12px var(--neon-blue);
+                }
+
+        /* Admin Cards */
+        .admin-card {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 35px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+            transition: all 0.3s ease;
+        }
+
+            .admin-card:hover {
+                border-color: var(--neon-blue);
+                transform: translateY(-3px);
+            }
+
+            .admin-card h4 {
+                margin-bottom: 25px;
+                font-size: 1.6rem;
+            }
+
+        /* Forms */
+        .form-control, .form-select {
+            background: #1e2530;
+            border: 1px solid #333;
+            color: #fff;
+        }
+
+            .form-control:focus, .form-select:focus {
+                border-color: var(--neon-blue);
+                box-shadow: 0 0 8px var(--neon-blue);
+                background: #1c212b;
+                color: #fff;
+            }
+
+        .btn-neon, .btn-danger-neon {
+            font-weight: bold;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-neon {
+            background: var(--neon-blue);
+            border: 1px solid var(--neon-blue);
+            color: #000;
+        }
+
+            .btn-neon:hover {
+                background: transparent;
+                color: var(--neon-blue);
+                box-shadow: 0 0 10px var(--neon-blue);
+            }
+
+        .btn-danger-neon {
+            background: var(--neon-red);
+            border: 1px solid var(--neon-red);
+            color: #fff;
+        }
+
+            .btn-danger-neon:hover {
+                background: transparent;
+                color: var(--neon-red);
+                box-shadow: 0 0 10px var(--neon-red);
+            }
+
+        /* Lists and Tables */
+        .data-list {
+            max-height: 200px;
+            overflow-y: auto;
+            margin-top: 15px;
+            padding: 10px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 10px;
+        }
+
+        .data-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #333;
+        }
+
+            .data-item:last-child {
+                border-bottom: none;
+            }
+
+        .btn-delete-small {
+            color: var(--neon-red);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+            .btn-delete-small:hover {
+                color: #fff;
+                text-shadow: 0 0 5px var(--neon-red);
+            }
+
+        .table {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+        }
+
+            .table thead {
+                background: #1f2937;
+            }
+
+        .btn-decision {
+            font-size: 0.8rem;
+            padding: 6px 14px;
+            border-radius: 6px;
+            border: 1px solid;
+            background: transparent;
+            transition: 0.3s;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn-approve {
+            color: var(--neon-green);
+            border-color: var(--neon-green);
+        }
+
+            .btn-approve:hover {
+                background: var(--neon-green);
+                color: #000;
+                box-shadow: 0 0 10px var(--neon-green);
+            }
+
+        .btn-reject {
+            color: var(--neon-red);
+            border-color: var(--neon-red);
+        }
+
+            .btn-reject:hover {
+                background: var(--neon-red);
+                color: #fff;
+                box-shadow: 0 0 10px var(--neon-red);
+            }
+
+        .section-title {
+            border-right: 4px solid var(--neon-blue);
+            padding-right: 15px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 0.85rem;
+            color: #8b949e;
+            padding-bottom: 20px;
+        }
+
+            .footer span {
+                color: #00ff7f;
+                font-weight: bold;
+            }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <div>
+            <h2>لوحة التحكم</h2>
+            <div class="system-name">CFyber Pro</div>
+        </div>
+        <a href="/">العودة للموقع</a>
+    </div>
+
+    <div class="container py-5">
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-info bg-dark text-info border-info mb-4">{{ message }}</div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <div class="row g-4">
+
+            <div class="col-lg-6">
+                <div class="admin-card">
+                    <h4 class="section-title text-info"><i class="fas fa-edit ms-2"></i> إدارة الموسوعة</h4>
+                    <form action="/admin/add_term" method="POST" class="mb-3">
+                        <input type="text" name="title" class="form-control mb-2" placeholder="عنوان المصطلح" required>
+                        <textarea name="description" class="form-control mb-2" rows="2" placeholder="شرح المصطلح..." required></textarea>
+                        <button class="btn btn-neon w-100 mt-2">إضافة مصطلح</button>
+                    </form>
+
+                    <div class="data-list">
+                        <small class="text-secondary d-block mb-2">المصطلحات المضافة حالياً:</small>
+                        {% for term in all_terms %}
+                        <div class="data-item">
+                            <span>{{ term.title }}</span>
+                            <a href="/admin/delete_term/{{ term.id }}" class="btn-delete-small" onclick="return confirm('هل أنت متأكد من الحذف؟')">
+                                <i class="fas fa-trash-alt"></i>
+                            </a>
+                        </div>
+                        {% else %}
+                        <div class="text-center text-muted small py-2">لا توجد مصطلحات حالياً</div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="admin-card">
+                    <h4 class="section-title text-danger"><i class="fas fa-ban ms-2"></i> قائمة الحظر</h4>
+                    <form action="/admin/add_blacklist" method="POST" class="mb-3">
+                        <input type="text" name="target" class="form-control mb-2" placeholder="الرابط أو Hash" required>
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <select name="type" class="form-select">
+                                    <option>رابط</option>
+                                    <option>ملف</option>
+                                </select>
+                            </div>
+                            <div class="col-6">
+                                <button class="btn btn-danger-neon w-100">تفعيل الحظر</button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <div class="data-list">
+                        <small class="text-secondary d-block mb-2">القائمة السوداء الحالية:</small>
+                        {% for item in blacklist %}
+                        <div class="data-item">
+                            <span class="small" dir="ltr text-truncate" style="max-width: 80%;">{{ item.target[:30] }}{% if item.target|length > 30 %}...{% endif %}</span>
+                            <a href="/admin/delete_blacklist/{{ item.id }}" class="btn-delete-small" onclick="return confirm('هل أنت متأكد من الحذف؟')">
+                                <i class="fas fa-trash-alt"></i>
+                            </a>
+                        </div>
+                        {% else %}
+                        <div class="text-center text-muted small py-2">القائمة فارغة</div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12">
+                <div class="admin-card">
+                    <h4 class="section-title text-warning"><i class="fas fa-user-check ms-2"></i> مراجعة تقييمات المستخدمين (تدريب AI)</h4>
+                    <p class="text-secondary small mb-4">هنا تظهر الحالات التي أبلغ فيها المستخدمون أن فحص النظام (آمن أو ضار) كان خاطئاً.</p>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover border-secondary">
+                            <thead>
+                                <tr>
+                                    <th>المصدر (رابط/ملف)</th>
+                                    <th>قرار النظام</th>
+                                    <th>بلاغ المستخدم</th>
+                                    <th class="text-center">اتخاذ قرار</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for data in training_data %}
+                                <tr>
+                                    <td dir="ltr" class="text-info">{{ data.feature_string[:50] }}...</td>
+                                    <td>
+                                        <span class="badge {{ 'bg-danger' if data.label else 'bg-success' }}">
+                                            {{ 'ضار' if data.label else 'آمن' }}
+                                        </span>
+                                    </td>
+                                    <td><span class="text-warning">بلاغ عن خطأ</span></td>
+                                    <td class="text-center">
+                                        <a href="/admin/confirm_feedback/{{ data.id }}/approve" class="btn-decision btn-approve ms-2">
+                                            <i class="fas fa-check-double ms-1"></i> اعتماد وتدريب
+                                        </a>
+                                        <a href="/admin/confirm_feedback/{{ data.id }}/delete" class="btn-decision btn-reject">
+                                            <i class="fas fa-times ms-1"></i> تجاهل
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% else %}
+                                <tr>
+                                    <td colspan="4" class="text-center text-secondary py-4">لا توجد طلبات مراجعة معلقة.</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="footer">
+        تم تطوير هذه اللوحة بواسطة <span>عبد الرحمن جابر</span> و <span>حمزة طشطاش</span>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

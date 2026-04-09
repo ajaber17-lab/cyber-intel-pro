@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحليل الروابط الجنائي | CYBER-INTEL PRO</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-neon: #00d4ff;
+            --danger-neon: #ff3131;
+            --success-neon: #39ff14;
+            --bg-dark: #05070a;
+            --panel-glass: rgba(15, 23, 36, 0.95);
+            --border-glow: rgba(0, 212, 255, 0.3);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #e0e6ed;
+            font-family: 'Cairo', sans-serif;
+            background-image: radial-gradient(circle at 50% 50%, #0a1628 0%, #06080c 100%);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: var(--panel-glass);
+            border-bottom: 2px solid var(--primary-neon);
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar-brand {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--primary-neon) !important;
+            font-weight: 700;
+            text-shadow: 0 0 10px var(--primary-neon);
+        }
+
+        .scan-card {
+            background: var(--panel-glass);
+            border: 1px solid var(--border-glow);
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 0 40px rgba(0,0,0,0.7);
+            margin-top: 2rem;
+        }
+
+        .terminal-window {
+            background: #000;
+            border-radius: 10px;
+            padding: 15px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: #88ef88;
+            height: 150px;
+            overflow-y: auto;
+            border: 1px solid #222;
+            margin: 20px 0;
+            direction: ltr;
+            text-align: left;
+        }
+
+        .input-cyber {
+            background: rgba(0,0,0,0.5) !important;
+            border: 1px solid var(--primary-neon) !important;
+            color: white !important;
+            border-radius: 10px 0 0 10px !important;
+        }
+
+        .btn-cyber {
+            background: var(--primary-neon);
+            color: black;
+            font-weight: bold;
+            border-radius: 0 10px 10px 0 !important;
+            transition: 0.4s;
+        }
+
+            .btn-cyber:hover {
+                box-shadow: 0 0 20px var(--primary-neon);
+                background: #fff;
+            }
+
+        .feedback-section {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px dashed var(--primary-neon);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 25px;
+        }
+
+        .blacklist-alert {
+            background: linear-gradient(45deg, rgba(255, 49, 49, 0.2), rgba(0, 0, 0, 0.8)) !important;
+            border: 2px solid var(--danger-neon) !important;
+        }
+
+        .status-glow {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 0 10px currentColor);
+        }
+
+        .logic-badge {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        footer {
+            border-top: 1px solid var(--border-glow);
+            padding: 20px 0;
+            margin-top: 50px;
+            background: rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('index') }}">
+                <i class="fas fa-shield-halved ms-2"></i> CYBER-INTEL PRO
+            </a>
+            <div class="ms-auto">
+                <a href="{{ url_for('index') }}" class="btn btn-outline-info btn-sm rounded-pill px-4">
+                    <i class="fas fa-home ms-1"></i> الرئيسية
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="scan-card">
+                    <div class="text-center mb-5">
+                        <h2 class="fw-bold text-info"><i class="fas fa-search-location ms-2"></i> مركز تحليل الروابط الجنائي</h2>
+                        <p class="text-secondary small">نظام فحص استدلالي يدمج الذكاء الصناعي مع القوائم السوداء للمطورين</p>
+                    </div>
+
+                    {% with messages = get_flashed_messages() %}
+                    {% if messages %}
+                    {% for message in messages %}
+                    <div class="alert alert-info border-info bg-dark text-info text-center mb-4">{{ message }}</div>
+                    {% endfor %}
+                    {% endif %}
+                    {% endwith %}
+
+                    <form action="{{ url_for('scan_url') }}" method="POST">
+                        <div class="input-group input-group-lg shadow-lg">
+                            <input type="url" name="url" class="form-control input-cyber text-center"
+                                   placeholder="أدخل الرابط هنا: https://example.com" required dir="ltr">
+                            <button class="btn btn-cyber px-5" type="submit">بدء التحقيق الرقمي</button>
+                        </div>
+                    </form>
+
+                    <div class="terminal-window" id="terminal">
+                        <div>[SYSTEM] AI Forensic Engine v5.0 (Machine Learning Ready) is ready...</div>
+                        {% if result %}
+                        <div class="text-info">[PROCESS] Analyzing URL: {{ result.target }}</div>
+                        <div class="text-warning">[SCAN] Decoding Shortened URLs / Redirects...</div>
+                        <div class="text-success">[DONE] Analysis completed. Final decision reached.</div>
+                        {% else %}
+                        <div>[STATUS] Awaiting input URL for scanning...</div>
+                        {% endif %}
+                    </div>
+
+                    {% if result %}
+                    <div class="animate__animated animate__fadeInUp mt-4 p-4 rounded-4 {{ 'blacklist-alert' if result.is_blacklisted else ('bg-danger' if result.is_malicious else 'bg-success') }} bg-opacity-10 shadow">
+                        <div class="row align-items-center">
+                            <div class="col-md-2 text-center">
+                                <i class="fas fa-{{ 'user-shield' if result.is_blacklisted else ('biohazard' if result.is_malicious else 'shield-check') }} status-glow text-{{ 'danger' if result.is_malicious else 'success' }}"></i>
+                            </div>
+                            <div class="col-md-10">
+                                <h3 class="fw-bold text-{{ 'danger' if result.is_malicious else 'success' }}">
+                                    النتيجة: {{ result.threat_type }}
+                                </h3>
+                                <p class="mb-0 text-white-50">تم تحليل الرابط بناءً على خوارزميات السلوك الرقمي وتحديد مستوى خطورة يبلغ <strong>{{ result.score }}%</strong>.</p>
+                            </div>
+                        </div>
+
+                        <hr class="border-secondary my-4">
+
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <div class="logic-badge">
+                                    <small class="text-secondary d-block">مستوى التهديد</small>
+                                    <span class="h4 fw-bold text-{{ 'danger' if result.score > 50 else 'info' }}">
+                                        {{ result.score ~ '%' }}
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="logic-badge">
+                                    <small class="text-secondary d-block">مصدر الفحص</small>
+                                    <span class="h4 fw-bold text-white">AI Forensic</span>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="logic-badge">
+                                    <small class="text-secondary d-block">قرار النظام</small>
+                                    <span class="h4 fw-bold text-{{ 'danger' if result.is_malicious else 'success' }}">
+                                        {{ 'حظر فوري' if result.is_malicious else 'تصريح دخول' }}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="feedback-section text-center">
+                            <p class="small text-info mb-2"><i class="fas fa-brain me-1"></i> ساعد محرك الذكاء الاصطناعي على التحسن:</p>
+                            <div class="d-flex justify-content-center gap-3">
+                                <a href="{{ url_for('submit_feedback', report_id=result.id, feedback='correct') }}"
+                                   class="btn btn-sm btn-outline-success rounded-pill px-3">
+                                    <i class="fas fa-check-circle ms-1"></i> النتيجة صحيحة
+                                </a>
+                                <a href="{{ url_for('submit_feedback', report_id=result.id, feedback='incorrect') }}"
+                                   class="btn btn-sm btn-outline-danger rounded-pill px-3">
+                                    <i class="fas fa-times-circle ms-1"></i> النتيجة خاطئة
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container text-center">
+            <div class="row small text-secondary">
+                <div class="col-md-4">إشراف: <strong>م. عبد الرحمن جابر</strong></div>
+                <div class="col-md-4 border-start border-end border-secondary text-info">CYBER-INTEL PRO 2026</div>
+                <div class="col-md-4">تطوير: <strong>م. حمزة طشطاش</strong></div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الموسوعة التقنية | CyberIntel Pro</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --dark-bg: #06080c;
+            --card-bg: rgba(13, 17, 23, 0.95);
+            --neon-blue: #00d4ff;
+            --glass-border: rgba(0, 212, 255, 0.2);
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: #ffffff;
+            font-family: 'Cairo', sans-serif;
+            text-align: right;
+            background-image: radial-gradient(circle at 50% 50%, #0a1628 0%, #06080c 100%);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--neon-blue);
+            padding: 0.8rem 1rem;
+        }
+
+        .navbar-brand {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--neon-blue) !important;
+            font-weight: 700;
+        }
+
+        .term-card {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 30px;
+            height: 100%;
+            transition: 0.4s;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+        }
+
+            .term-card:hover {
+                border-color: var(--neon-blue);
+                transform: translateY(-10px);
+                box-shadow: 0 0 25px rgba(0, 212, 255, 0.15);
+            }
+
+        .term-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(0, 212, 255, 0.1);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--neon-blue);
+            margin-bottom: 20px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .content-box {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 12px;
+            padding: 15px;
+            flex-grow: 1;
+            border-right: 3px solid var(--neon-blue);
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: #b0b0b0;
+        }
+
+        .section-divider {
+            height: 2px;
+            background: linear-gradient(to left, transparent, var(--neon-blue), transparent);
+            margin: 50px 0;
+            opacity: 0.3;
+        }
+
+        footer {
+            border-top: 1px solid var(--glass-border);
+            padding: 25px 0;
+            margin-top: 60px;
+            background: rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="/"><i class="fas fa-microchip ms-2"></i> CyberIntel Encyclopedia</a>
+            <a href="/" class="btn btn-outline-info btn-sm rounded-pill px-4">العودة للرئيسية</a>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="text-center mb-5">
+            <h2 class="text-info fw-bold">الموسوعة التقنية والأكاديمية</h2>
+            <p class="text-secondary small">مرجع شامل للمصطلحات الأمنية يتم تحديثه من لوحة المطورين</p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- 🔐 السرية -->
+            <div class="col-md-4">
+                <div class="term-card">
+                    <div class="term-icon"><i class="fas fa-lock"></i></div>
+                    <h4 class="text-white fw-bold mb-3">🔐 السرية (Confidentiality)</h4>
+                    <div class="content-box">
+                        هي حماية المعلومات من الوصول غير المصرح به.<br>
+                        تعتمد على التشفير وكلمات المرور القوية.<br>
+                        تضمن أن البيانات لا يطلع عليها إلا المصرح لهم فقط.
+                    </div>
+                </div>
+            </div>
+
+            <!-- 🛡️ السلامة -->
+            <div class="col-md-4">
+                <div class="term-card">
+                    <div class="term-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h4 class="text-white fw-bold mb-3">🛡️ السلامة (Integrity)</h4>
+                    <div class="content-box">
+                        تعني الحفاظ على دقة البيانات وعدم تعديلها.<br>
+                        تُستخدم تقنيات مثل التوقيع الرقمي.<br>
+                        تضمن بقاء المعلومات صحيحة بدون تغيير.
+                    </div>
+                </div>
+            </div>
+
+            <!-- ⚡ التوفر -->
+            <div class="col-md-4">
+                <div class="term-card">
+                    <div class="term-icon"><i class="fas fa-bolt"></i></div>
+                    <h4 class="text-white fw-bold mb-3">⚡ التوفر (Availability)</h4>
+                    <div class="content-box">
+                        تعني توفر الأنظمة والبيانات عند الحاجة.<br>
+                        تشمل الحماية من هجمات حجب الخدمة.<br>
+                        تضمن استمرارية النظام بدون توقف.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="section-divider"></div>
+
+        <h4 class="text-info mb-4"><i class="fas fa-plus-circle ms-2"></i> مصطلحات إضافية</h4>
+        <div class="row g-4">
+            {% for term in terms %}
+            <div class="col-md-6">
+                <div class="term-card">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <h5 class="text-info fw-bold">{{ term.title }}</h5>
+                        <span class="badge bg-secondary small">{{ term.category }}</span>
+                    </div>
+                    <div class="content-box" style="min-height: auto;">
+                        {{ term.description }}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <footer>
+        <div class="container text-center">
+            <span class="text-info fw-bold">CYBER-INTEL PRO © 2026</span>
+            <p class="text-muted small mt-2">نظام إدارة المحتوى الأمني - نسخة المطورين</p>
+        </div>
+    </footer>
+
+</body>
+</html>
